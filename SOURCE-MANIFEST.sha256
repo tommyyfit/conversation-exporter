@@ -1,3 +1,4 @@
+23302dd90b8bb74b44d365fafef8df20f809b61cb347023951ecf60a88a29651  ./.gitattributes
 a7324edeb90b25ee2af382dfc988fc5208e7b631273dfb71d6224ae8509f7639  ./.github/ISSUE_TEMPLATE/bug_report.yml
 56b52b010e017c03cfbda9ae0148ba0ef9c102378c2bc6d872cc4c5250233b2d  ./.github/ISSUE_TEMPLATE/config.yml
 56fedccbaa73907e9b1b4506c733996650e04333e14bf69d0175d5ff13224b25  ./.github/ISSUE_TEMPLATE/feature_request.yml
@@ -43,7 +44,7 @@ bd9f4141803091beee6d85ef380c96d031d69f428a094ff8a2c3e9321ac04fa9  ./tests/contin
 3d525f274cc10b668e354c378249f4e4c845eda6b36cebdc5a92acbe602fcad8  ./tests/importer.test.js
 136020d6a774458e1cad96d7ed81eb0da731b5d5629ec62cfd42ce167b9c3729  ./tests/integration.test.js
 a8048e44e919bcfd7d05ed692469e96959427c376c8b9f3c9271446bccafa8e1  ./tests/security.test.js
-9d1af0cc35be1ced3dbdbed4b956ed863f700f647b4f7f145764e0b92bb8d456  ./tests/ui-static.test.js
+d6686067e5331ede2a8a73c8355404b1afe20583451418fe50ae7707acbb4a9f  ./tests/ui-static.test.js
 184c3770a5f1bdff5e50b2038ec0cdf5b75531ff8bb39a20b8aaf3deaa5444bd  ./tests/zip-reader.test.js
 aada3aa86c30b3e47e0c2681379f17a01ceb48c4ccc01d422560d7e579259be0  ./tests/zip.test.js
 5967c4f95ea7447d9135cc15027e06374e8d7be475703d6557da918ff7424e87  ./zip-reader.js

@@ -25,7 +25,9 @@ for (const file of ['SOURCE-MANIFEST.sha256','README.md','LICENSE','PRIVACY.md',
 const manifestLines = fs.readFileSync(path.join(root, 'SOURCE-MANIFEST.sha256'), 'utf8').trim().split(/\r?\n/);
 const listed = new Map(manifestLines.map(line => { const match = line.match(/^([0-9a-f]{64})  \.\/(.+)$/); assert.ok(match, `Invalid source checksum line: ${line}`); return [match[2], match[1]]; }));
 for (const [file, digest] of listed) {
-  const actual = crypto.createHash('sha256').update(fs.readFileSync(path.join(root, file))).digest('hex');
+  const raw = fs.readFileSync(path.join(root, file));
+  const normalized = file.toLowerCase().endsWith('.png') ? raw : Buffer.from(raw.toString('utf8').replace(/\r\n/g, '\n'), 'utf8');
+  const actual = crypto.createHash('sha256').update(normalized).digest('hex');
   assert.equal(actual, digest, `Source checksum mismatch: ${file}`);
 }
 assert.ok(listed.size > 20);
