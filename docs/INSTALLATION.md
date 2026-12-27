@@ -29,7 +29,7 @@ Follow [OpenAI's current instructions](https://help.openai.com/en/articles/72609
 
 ## Resume an interrupted import
 
-Every successfully processed conversation is stored in IndexedDB. If the Side Panel closes or the browser stops during import, reopen it and select the same ZIP again. The archive's SHA-256 is used as its import ID; already saved conversation IDs are skipped. The ZIP itself is not retained, so the file must still be available on your device.
+Every successfully processed conversation is stored in IndexedDB. Switching to another browser tab does not require the ChatGPT tab to stay open because the importer reads the selected local ZIP. If the Side Panel closes or the browser stops during import, its in-flight worker stops, but completed conversation records remain saved. Reopen the Side Panel and select the same ZIP again; the archive SHA-256 is used as its import ID and already saved conversation IDs are skipped. The ZIP itself is not retained, so the file must still be available on your device. If the Side Panel closes while a Continuity Pack is being built, reopen it and start the download again from the saved conversation.
 
 ## Troubleshooting
 

@@ -35,7 +35,7 @@ These images are static HTML/CSS renders of the shipped Side Panel, not screensh
 - Builds a full Markdown transcript and structured JSON archive.
 - Creates a continuity ZIP with `AI-HANDOFF.md`, transcript parts, an attachment index and SHA-256 manifest.
 - Stores imported conversations in extension IndexedDB so you can reopen the panel and continue browsing later.
-- Resumes an interrupted import when you select the same ZIP again; already saved conversations are skipped.
+- Saves each imported conversation to IndexedDB and resumes an interrupted import when you select the same ZIP again; already saved conversations are skipped. Switching browser tabs does not require the ChatGPT tab to remain open. If the Side Panel itself is closed, its in-flight worker stops; reopen it and select the same ZIP to resume. ZIP packaging can likewise be restarted from the saved local conversation.
 - Processes the archive locally without a project backend, analytics or third-party AI API.
 
 ## Important scope and compatibility notes
