@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>TOMMYY Conversation Exporter</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <img class="app-icon" src="icons/icon-128.png" alt="TOMMYY Conversation Exporter icon">
+      <div class="brand-copy">
+        <div class="eyebrow">TOMMYY TOOLS <span class="eyebrow-dot"></span> CONTINUITY</div>
+        <h1>Conversation Exporter</h1>
+        <p>Keep the whole conversation. Keep your momentum.</p>
+      </div>
+      <span class="version-chip">1.7.0</span>
+    </header>
+
+    <section class="connection-card" aria-live="polite">
+      <div class="connection-indicator"><span id="statusDot" class="status-dot"></span></div>
+      <div class="connection-copy">
+        <strong id="statusText">Checking current tab…</strong>
+        <span id="statusDetail">The exporter only reads ChatGPT conversations.</span>
+      </div>
+      <span class="privacy-pill"><span class="privacy-lock">●</span> LOCAL DATA</span>
+    </section>
+
+    <section class="capture-card panel">
+      <div class="panel-topline">
+        <span class="section-label">CAPTURE ENGINE</span>
+        <span class="engine-pill"><span class="engine-pulse"></span> PERSISTENT</span>
+      </div>
+      <div class="capture-heading">
+        <div>
+          <h2 id="jobTitle">Ready for a full export</h2>
+          <p id="jobSubtitle" class="muted">Open a ChatGPT conversation, then start the capture.</p>
+        </div>
+        <div class="capture-glyph" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none"><path d="M10 11.5A5.5 5.5 0 0 1 15.5 6h17A5.5 5.5 0 0 1 38 11.5v13a5.5 5.5 0 0 1-5.5 5.5H22l-8 6v-6.2a5.5 5.5 0 0 1-4-5.3v-13Z" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/><path d="M17 16h14M17 21h9" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><path d="M16 39c4.2 3.2 10.1 3.5 14.8.8 4.7-2.7 7.3-7.9 6.6-13.2" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><path d="m32.5 28 5-2.4 2.4 5" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+
+      <div id="progressPanel" class="progress-panel" hidden>
+        <div class="progress-caption"><span id="progressLabel">Fetching conversation history</span><strong id="progressPage">0 pages</strong></div>
+        <div class="progress-track" role="progressbar" aria-label="Conversation history capture progress"><div id="progressFill" class="progress-fill"></div></div>
+        <div class="progress-meta"><span id="progressMessages">0 messages saved</span><span id="progressElapsed">Saving after every page</span></div>
+      </div>
+
+      <div class="capture-metrics" id="captureMetrics" hidden>
+        <div class="metric-tile"><strong id="metricPages">0</strong><span>API pages</span></div>
+        <div class="metric-tile"><strong id="metricMessages">0</strong><span>Raw messages</span></div>
+        <div class="metric-tile"><strong id="metricSaved">0</strong><span>Saved pages</span></div>
+      </div>
+
+      <div class="action-stack">
+        <button id="startButton" class="button button-primary" type="button" disabled>
+          <span class="button-symbol">↧</span><span>Start full capture</span>
+        </button>
+        <div class="button-row">
+          <button id="resumeButton" class="button button-secondary" type="button" hidden>Resume saved capture</button>
+          <button id="pauseButton" class="button button-quiet" type="button" hidden>Pause & keep progress</button>
+          <button id="freshButton" class="button button-quiet" type="button" hidden>Start fresh</button>
+        </div>
+      </div>
+      <p id="jobMessage" class="inline-message" role="status" aria-live="polite">Switching browser tabs will not stop a capture. Each completed page is saved locally.</p>
+      <button id="deleteCaptureButton" class="delete-link" type="button" hidden>Delete saved local copy</button>
+    </section>
+
+    <section id="resultsPanel" class="results-card panel" hidden>
+      <div class="results-header">
+        <div>
+          <span class="section-label">VERIFIED HISTORY</span>
+          <h2>Capture complete</h2>
+        </div>
+        <span class="complete-badge"><span>✓</span> COMPLETE</span>
+      </div>
+      <div class="result-stats">
+        <div class="result-stat result-stat-primary"><strong id="resultMessages">0</strong><span>messages captured</span></div>
+        <div class="result-stat"><strong id="resultUsers">0</strong><span>user</span></div>
+        <div class="result-stat"><strong id="resultAssistant">0</strong><span>assistant</span></div>
+        <div class="result-stat"><strong id="resultTools">0</strong><span>tool results</span></div>
+      </div>
+      <div class="boundary-card">
+        <div class="boundary-item"><span class="boundary-label">FIRST MESSAGE</span><p id="firstPreview">—</p></div>
+        <div class="boundary-divider"></div>
+        <div class="boundary-item"><span class="boundary-label">LATEST MESSAGE</span><p id="lastPreview">—</p></div>
+      </div>
+      <div class="download-block">
+        <div class="download-intro">
+          <div class="download-icon" aria-hidden="true">✦</div>
+          <div><strong>Complete Continuity Pack</strong><p>Full Markdown + JSON, AI handoff, split transcript, attachment index and integrity manifest.</p></div>
+        </div>
+        <button id="downloadPackButton" class="button button-primary" type="button"><span class="button-symbol">↓</span><span>Build & download ZIP</span></button>
+        <div class="individual-downloads">
+          <button id="downloadMarkdownButton" class="text-button" type="button">Download Markdown</button>
+          <span class="download-separator">·</span>
+          <button id="downloadJsonButton" class="text-button" type="button">Download JSON</button>
+        </div>
+      </div>
+      <p id="downloadMessage" class="download-message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="assurance-grid" aria-label="Export guarantees">
+      <div class="assurance-item"><span class="assurance-icon">↻</span><div><strong>Tab-safe capture</strong><span>Runs in the ChatGPT tab, not this panel.</span></div></div>
+      <div class="assurance-item"><span class="assurance-icon">▣</span><div><strong>Page-by-page save</strong><span>Progress survives panel close and reload.</span></div></div>
+      <div class="assurance-item"><span class="assurance-icon">⌑</span><div><strong>Local processing</strong><span>No third-party server or analytics.</span></div></div>
+    </section>
+
+    <details class="details-card">
+      <summary>What is included — and what is not</summary>
+      <div class="details-content">
+        <p><strong>Included:</strong> user-visible messages, available assistant replies and tool outputs, order, message IDs, timestamps and exposed attachment metadata.</p>
+        <p><strong>Network:</strong> requests go only to ChatGPT itself using your existing signed-in page. Transcript processing and downloads stay in this browser; no third-party service receives the conversation.</p>
+        <p><strong>Not embedded:</strong> original image/file/audio/video binaries, private system/developer instructions, hidden assistant reasoning, or content the ChatGPT API does not expose.</p>
+        <p><strong>Recovery:</strong> switching tabs or closing this side panel does not stop capture. If the ChatGPT tab is reloaded or closed, saved pages remain available and can be resumed when the same conversation is reopened.</p>
+      </div>
+    </details>
+
+    <footer class="footer"><span>Built for continuity.</span><span>TOMMYY TOOLS · 1.7.0</span></footer>
+  </main>
+  <script src="db.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>
