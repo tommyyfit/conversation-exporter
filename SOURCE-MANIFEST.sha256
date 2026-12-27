@@ -3,7 +3,7 @@ a7324edeb90b25ee2af382dfc988fc5208e7b631273dfb71d6224ae8509f7639  ./.github/ISSU
 56fedccbaa73907e9b1b4506c733996650e04333e14bf69d0175d5ff13224b25  ./.github/ISSUE_TEMPLATE/feature_request.yml
 e42828c6e427ac00d2a9ba45b9a5ce351404aacefceeeb285486d984fec8c9ed  ./.github/PULL_REQUEST_TEMPLATE.md
 a8bc244ac2d501470c20bebc9dc1ff6abe7dd70da317a14248e5f420e83cd2f7  ./.github/workflows/ci.yml
-3d56ddd71f03d1f9c66d475161a2e22951a91a37a724d9e00e13a1cedbe81657  ./.github/workflows/release.yml
+7fe4d3fb3bafc934d4e72095036e5e86364fb0d5292e4e8b461a04dec799bc59  ./.github/workflows/release.yml
 a42904ed4a76cb27ba350d00d6988af443e173b21773c6bec526961ec361c5d0  ./.gitignore
 b8af165c45088dfc0baddb5ae49f7d3a92c93934aafbcf61d948726abfecb1af  ./CHANGELOG.md
 4a6b5d65ff1fdcb97a064814f1d48347a75d7fca6a4a1478553cf08b87bbf656  ./CITATION.cff
