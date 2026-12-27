@@ -1,41 +1,28 @@
-# TOMMYY Conversation Exporter v1.7.0 — Verification report
+# Conversation Exporter v2.0.0 — Verification report
 
-## Local checks
+## Automated local tests
 
-Nine focused test suites are included in the release test command.
+The repository test command runs nine JavaScript syntax checks and eight synthetic-data test suites. It covers:
 
-- `manifest.json` parses and declares Manifest V3, Chrome 116+, the Side Panel, background service worker, ChatGPT-only host permissions and local extension icons.
-- All extension JavaScript files pass `node --check`.
-- Existing core, page-request, continuity, ZIP and pack integration fixtures pass.
-- Capture-engine tests pass for sequential pagination, page-by-page persistence, pause/resume without refetching saved pages, tab rebind, legacy root fallback, repeated-cursor rejection and storage-failure preservation.
-- IndexedDB contract tests pass for reset, page/job persistence, ordered retrieval, atomic legacy replacement, update, list and delete.
-- ZIP fixtures pass CRC-32, UTF-8 filenames, DEFLATE/STORE handling and archive integrity checks.
-- Web Worker integration fixture passes chronological reconstruction, summary generation, Markdown/JSON output and complete ZIP pack generation.
-- Side-panel static checks verify the toolbar popup is removed, capture controls exist, all JavaScript DOM ID references resolve, the pack worker is referenced and the extension icon assets are present.
-- PNG icon dimensions verified: 16×16, 32×32, 48×48, 128×128 and 256×256.
-- No third-party dependencies added.
-- No third-party network destinations added.
-- No new account permissions beyond `activeTab`, `scripting`, `sidePanel` and ChatGPT host permissions.
+- Existing message normalization and active mapping branch reconstruction.
+- ZIP central directory parsing, stored/DEFLATE entries, ZIP64 metadata, CRC verification and rejection of unsafe paths.
+- Official export JSON discovery, import persistence contract, duplicate avoidance and resumable re-selection behavior.
+- Markdown/JSON/handoff generation, transcript chunking and SHA-256 manifest creation.
+- Manifest permission minimization, UI element references and icon dimensions.
+- Static security scan confirming that private ChatGPT endpoints, session-token access, cookies, host permissions and scripting capture code are absent.
 
-## Architecture checks
+## Chromium UI smoke check
 
-- Capture runs in a content-script agent injected into the original ChatGPT tab, not in the Side Panel.
-- Each fetched page and next-cursor state is committed to IndexedDB before the next page begins. Legacy fallback replaces saved pages atomically, so a failed replacement cannot erase previously committed progress.
-- The Side Panel can close without owning or terminating the capture promise.
-- A resumed capture must match the conversation ID in the source tab URL before the job can be rebound.
-- API requests are restricted to the supported ChatGPT conversation routes and the conversation ID in the current sender URL.
-- The session token is used only inside the MAIN-world page request and is not returned to the extension.
-- Packaging runs in a Web Worker and validates saved page count/order before producing downloads.
-- Incomplete captures cannot be packaged.
+The shipped Side Panel markup and styles were rendered in headless Chromium using a stubbed empty local-store adapter. The heading, initial empty state, enabled import control, file-picker opening and absence of page-level JavaScript errors were checked. The screenshots are static UI previews; the library image uses synthetic example content. This did not load the unpacked extension or exercise Chrome extension APIs / real IndexedDB.
 
-## Not live-verified
+## Not yet independently verified
 
-- Installation and interaction in the user's Chrome/Edge profile.
-- Current ChatGPT endpoint compatibility for the user's account, custom GPTs and project conversations.
-- Actual live export of a large conversation using v1.7.0.
-- Browser-specific Side Panel persistence behavior across all Chrome/Edge versions.
-- Peak memory use and download behavior for very large archives in the user's browser.
+- End-to-end import in the user's installed Chrome or Edge profile.
+- Compatibility with every current official export schema variation and split-file naming variant.
+- Very large exports on low-memory devices.
+- Recovery after browser process termination at every import phase.
+- Matching original attachment binaries to files in the extracted official export.
 
-## Honest status
+## Scope of the test report
 
-This version is locally syntax-checked and fixture-tested. It has **not** been installed or live-tested in the user's Chrome profile in this session. Switching tabs is architecturally decoupled from capture because the capture agent runs in the source tab and persists each page to IndexedDB; live browser confirmation is still required.
+Tests use synthetic fixtures. No real user conversation or personal export is committed to this repository. A passing fixture suite does not guarantee every possible official export can be imported.

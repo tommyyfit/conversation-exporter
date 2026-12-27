@@ -1,0 +1,55 @@
+name: Publish GitHub Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag, for example v2.0.0
+        required: true
+        default: v2.0.0
+
+permissions:
+  contents: write
+
+jobs:
+  test-and-release:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[release]')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run tests
+        run: npm test
+      - name: Validate extension manifest
+        run: node -e "const m=JSON.parse(require('node:fs').readFileSync('manifest.json','utf8')); if(m.version!=='2.0.0'||m.host_permissions||m.background||m.permissions.some(p=>p!=='sidePanel')) process.exit(1); console.log('Manifest permissions and version verified.')"
+      - name: Build distribution archive
+        run: |
+          mkdir -p dist
+          git archive --format=zip --prefix=conversation-exporter-v2.0.0/ HEAD -o dist/conversation-exporter-v2.0.0.zip
+          sha256sum dist/conversation-exporter-v2.0.0.zip > dist/SHA256SUMS.txt
+      - name: Ensure issue labels exist
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create bug --color d73a4a --description "Something is not working" --force
+          gh label create enhancement --color a2eeef --description "New feature or request" --force
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          TAG="${INPUT_TAG:-v2.0.0}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release edit "$TAG" --title "Conversation Exporter ${TAG#v}" --notes-file RELEASE-NOTES.md
+            gh release upload "$TAG" dist/conversation-exporter-v2.0.0.zip dist/SHA256SUMS.txt --clobber
+          else
+            gh release create "$TAG" --target "$GITHUB_SHA" --title "Conversation Exporter ${TAG#v}" --notes-file RELEASE-NOTES.md dist/conversation-exporter-v2.0.0.zip dist/SHA256SUMS.txt
+          fi

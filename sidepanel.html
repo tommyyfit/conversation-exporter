@@ -4,122 +4,108 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
-  <title>TOMMYY Conversation Exporter</title>
+  <meta name="theme-color" content="#10121d">
+  <title>Conversation Exporter</title>
   <link rel="stylesheet" href="sidepanel.css">
 </head>
 <body>
   <main class="app-shell">
     <header class="topbar">
-      <img class="app-icon" src="icons/icon-128.png" alt="TOMMYY Conversation Exporter icon">
-      <div class="brand-copy">
-        <div class="eyebrow">TOMMYY TOOLS <span class="eyebrow-dot"></span> CONTINUITY</div>
-        <h1>Conversation Exporter</h1>
-        <p>Keep the whole conversation. Keep your momentum.</p>
+      <div class="brand-lockup">
+        <img src="icons/icon-128.png" alt="" class="app-icon">
+        <div class="brand-copy">
+          <span class="eyebrow">TOMMYY TOOLS <span class="eyebrow-dot"></span> LOCAL ARCHIVE</span>
+          <h1>Conversation Exporter</h1>
+          <p>Keep your context. Continue anywhere.</p>
+        </div>
       </div>
-      <span class="version-chip">1.7.0</span>
+      <span class="version-chip">2.0.0</span>
     </header>
 
-    <section class="connection-card" aria-live="polite">
-      <div class="connection-indicator"><span id="statusDot" class="status-dot"></span></div>
-      <div class="connection-copy">
-        <strong id="statusText">Checking current tab…</strong>
-        <span id="statusDetail">The exporter only reads ChatGPT conversations.</span>
-      </div>
-      <span class="privacy-pill"><span class="privacy-lock">●</span> LOCAL DATA</span>
+    <section class="privacy-banner" aria-label="Privacy status">
+      <span class="privacy-icon" aria-hidden="true">⌑</span>
+      <div><strong>Processed on this device</strong><span>No ChatGPT session access. No server upload. No analytics.</span></div>
+      <span class="local-pill">LOCAL</span>
     </section>
 
-    <section class="capture-card panel">
-      <div class="panel-topline">
-        <span class="section-label">CAPTURE ENGINE</span>
-        <span class="engine-pill"><span class="engine-pulse"></span> PERSISTENT</span>
+    <section class="panel import-panel" aria-labelledby="importTitle">
+      <div class="panel-heading">
+        <div><span class="section-kicker">01 / IMPORT</span><h2 id="importTitle">Bring in your ChatGPT archive</h2></div>
+        <span class="step-icon" aria-hidden="true">↓</span>
       </div>
-      <div class="capture-heading">
-        <div>
-          <h2 id="jobTitle">Ready for a full export</h2>
-          <p id="jobSubtitle" class="muted">Open a ChatGPT conversation, then start the capture.</p>
-        </div>
-        <div class="capture-glyph" aria-hidden="true">
-          <svg viewBox="0 0 48 48" fill="none"><path d="M10 11.5A5.5 5.5 0 0 1 15.5 6h17A5.5 5.5 0 0 1 38 11.5v13a5.5 5.5 0 0 1-5.5 5.5H22l-8 6v-6.2a5.5 5.5 0 0 1-4-5.3v-13Z" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/><path d="M17 16h14M17 21h9" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><path d="M16 39c4.2 3.2 10.1 3.5 14.8.8 4.7-2.7 7.3-7.9 6.6-13.2" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><path d="m32.5 28 5-2.4 2.4 5" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
+      <p class="panel-copy">Select the ZIP you downloaded from ChatGPT. The original file is read locally and never modified.</p>
+      <input id="fileInput" class="visually-hidden" type="file" accept=".zip,application/zip" aria-label="Choose ChatGPT export ZIP">
+      <button id="dropZone" class="drop-zone" type="button" aria-describedby="fileHelp">
+        <span class="upload-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 15.5v3A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="drop-title">Choose a ChatGPT export ZIP</span>
+        <span class="drop-subtitle">or drag and drop it here</span>
+        <span class="drop-format">.ZIP · UP TO 512 MB</span>
+      </button>
+      <p id="fileHelp" class="helper-text">Find it in your Downloads folder. The ZIP should contain <code>conversations.json</code> or numbered conversation JSON files.</p>
+      <div id="importProgress" class="progress-card" hidden aria-live="polite">
+        <div class="progress-head"><strong id="progressTitle">Reading archive…</strong><span id="progressCount">0 conversations</span></div>
+        <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+        <p id="progressDetail" class="progress-detail">Your data is being processed locally.</p>
       </div>
-
-      <div id="progressPanel" class="progress-panel" hidden>
-        <div class="progress-caption"><span id="progressLabel">Fetching conversation history</span><strong id="progressPage">0 pages</strong></div>
-        <div class="progress-track" role="progressbar" aria-label="Conversation history capture progress"><div id="progressFill" class="progress-fill"></div></div>
-        <div class="progress-meta"><span id="progressMessages">0 messages saved</span><span id="progressElapsed">Saving after every page</span></div>
-      </div>
-
-      <div class="capture-metrics" id="captureMetrics" hidden>
-        <div class="metric-tile"><strong id="metricPages">0</strong><span>API pages</span></div>
-        <div class="metric-tile"><strong id="metricMessages">0</strong><span>Raw messages</span></div>
-        <div class="metric-tile"><strong id="metricSaved">0</strong><span>Saved pages</span></div>
-      </div>
-
-      <div class="action-stack">
-        <button id="startButton" class="button button-primary" type="button" disabled>
-          <span class="button-symbol">↧</span><span>Start full capture</span>
-        </button>
-        <div class="button-row">
-          <button id="resumeButton" class="button button-secondary" type="button" hidden>Resume saved capture</button>
-          <button id="pauseButton" class="button button-quiet" type="button" hidden>Pause & keep progress</button>
-          <button id="freshButton" class="button button-quiet" type="button" hidden>Start fresh</button>
-        </div>
-      </div>
-      <p id="jobMessage" class="inline-message" role="status" aria-live="polite">Switching browser tabs will not stop a capture. Each completed page is saved locally.</p>
-      <button id="deleteCaptureButton" class="delete-link" type="button" hidden>Delete saved local copy</button>
+      <p id="importMessage" class="status-message" role="status" aria-live="polite"></p>
     </section>
 
-    <section id="resultsPanel" class="results-card panel" hidden>
-      <div class="results-header">
-        <div>
-          <span class="section-label">VERIFIED HISTORY</span>
-          <h2>Capture complete</h2>
-        </div>
-        <span class="complete-badge"><span>✓</span> COMPLETE</span>
+    <section id="libraryPanel" class="panel library-panel" aria-labelledby="libraryTitle" hidden>
+      <div class="panel-heading library-heading">
+        <div><span class="section-kicker">02 / LIBRARY</span><h2 id="libraryTitle">Your imported archives</h2></div>
+        <div class="archive-actions"><span id="archiveCount" class="count-chip">0</span><button id="deleteArchiveButton" class="icon-button" type="button" title="Delete selected imported archive" aria-label="Delete selected imported archive">×</button></div>
       </div>
-      <div class="result-stats">
-        <div class="result-stat result-stat-primary"><strong id="resultMessages">0</strong><span>messages captured</span></div>
-        <div class="result-stat"><strong id="resultUsers">0</strong><span>user</span></div>
-        <div class="result-stat"><strong id="resultAssistant">0</strong><span>assistant</span></div>
-        <div class="result-stat"><strong id="resultTools">0</strong><span>tool results</span></div>
+      <div id="archiveList" class="archive-list"></div>
+      <div class="conversation-toolbar">
+        <div><span class="section-kicker">CONVERSATIONS</span><h3 id="conversationHeading">Choose a conversation</h3></div>
+        <label class="search-box"><span class="sr-only">Search conversations</span><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search titles…" autocomplete="off"></label>
       </div>
-      <div class="boundary-card">
-        <div class="boundary-item"><span class="boundary-label">FIRST MESSAGE</span><p id="firstPreview">—</p></div>
-        <div class="boundary-divider"></div>
-        <div class="boundary-item"><span class="boundary-label">LATEST MESSAGE</span><p id="lastPreview">—</p></div>
-      </div>
-      <div class="download-block">
-        <div class="download-intro">
-          <div class="download-icon" aria-hidden="true">✦</div>
-          <div><strong>Complete Continuity Pack</strong><p>Full Markdown + JSON, AI handoff, split transcript, attachment index and integrity manifest.</p></div>
-        </div>
-        <button id="downloadPackButton" class="button button-primary" type="button"><span class="button-symbol">↓</span><span>Build & download ZIP</span></button>
-        <div class="individual-downloads">
-          <button id="downloadMarkdownButton" class="text-button" type="button">Download Markdown</button>
-          <span class="download-separator">·</span>
-          <button id="downloadJsonButton" class="text-button" type="button">Download JSON</button>
-        </div>
-      </div>
-      <p id="downloadMessage" class="download-message" role="status" aria-live="polite"></p>
+      <div id="conversationList" class="conversation-list" aria-live="polite"></div>
+      <p id="emptySearch" class="empty-state" hidden>No conversations match this search.</p>
     </section>
 
-    <section class="assurance-grid" aria-label="Export guarantees">
-      <div class="assurance-item"><span class="assurance-icon">↻</span><div><strong>Tab-safe capture</strong><span>Runs in the ChatGPT tab, not this panel.</span></div></div>
-      <div class="assurance-item"><span class="assurance-icon">▣</span><div><strong>Page-by-page save</strong><span>Progress survives panel close and reload.</span></div></div>
-      <div class="assurance-item"><span class="assurance-icon">⌑</span><div><strong>Local processing</strong><span>No third-party server or analytics.</span></div></div>
+    <section id="selectedPanel" class="panel selected-panel" aria-labelledby="selectedTitle" hidden>
+      <div class="panel-heading">
+        <div><span class="section-kicker">03 / EXPORT</span><h2 id="selectedTitle">Selected conversation</h2></div>
+        <span class="selected-mark" aria-hidden="true">✓</span>
+      </div>
+      <div class="selected-meta">
+        <span id="selectedDate">—</span><span id="selectedCounts">—</span>
+      </div>
+      <div class="boundary-preview">
+        <div><span class="preview-label">FIRST MESSAGE</span><p id="firstPreview">—</p></div>
+        <div class="preview-divider"></div>
+        <div><span class="preview-label">LATEST MESSAGE</span><p id="lastPreview">—</p></div>
+      </div>
+      <div class="download-intro"><span class="download-symbol">✦</span><div><strong>Continuity Pack</strong><p>Full Markdown + JSON, AI handoff, split transcript, attachment index and SHA-256 manifest.</p></div></div>
+      <button id="downloadPack" class="button button-primary" type="button"><span aria-hidden="true">↓</span> Build & download ZIP</button>
+      <div class="secondary-downloads"><button id="downloadMarkdown" class="text-button" type="button">Markdown</button><span>·</span><button id="downloadJson" class="text-button" type="button">JSON</button></div>
+      <p id="downloadMessage" class="status-message" role="status" aria-live="polite"></p>
     </section>
 
-    <details class="details-card">
+    <details class="guide-card">
+      <summary><span class="guide-icon" aria-hidden="true">?</span><span><strong>How to get your ChatGPT export</strong><small>One-time setup · usually delivered by email</small></span><span class="chevron" aria-hidden="true">⌄</span></summary>
+      <ol>
+        <li>In ChatGPT, open your profile menu and choose <strong>Settings</strong>.</li>
+        <li>Open <strong>Data Controls → Export Data</strong>, then confirm.</li>
+        <li>When the export email arrives, download the ZIP while signed in to the requesting account.</li>
+        <li>Return here and select that ZIP. The extension finds <code>conversations.json</code> automatically.</li>
+      </ol>
+      <a href="https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data" target="_blank" rel="noreferrer">Official ChatGPT export instructions ↗</a>
+      <p class="guide-note">OpenAI says exports can take up to 7 days and the download link expires after 24 hours. Some managed workspaces do not offer self-service export.</p>
+    </details>
+
+    <details class="limits-card">
       <summary>What is included — and what is not</summary>
-      <div class="details-content">
-        <p><strong>Included:</strong> user-visible messages, available assistant replies and tool outputs, order, message IDs, timestamps and exposed attachment metadata.</p>
-        <p><strong>Network:</strong> requests go only to ChatGPT itself using your existing signed-in page. Transcript processing and downloads stay in this browser; no third-party service receives the conversation.</p>
-        <p><strong>Not embedded:</strong> original image/file/audio/video binaries, private system/developer instructions, hidden assistant reasoning, or content the ChatGPT API does not expose.</p>
-        <p><strong>Recovery:</strong> switching tabs or closing this side panel does not stop capture. If the ChatGPT tab is reloaded or closed, saved pages remain available and can be resumed when the same conversation is reopened.</p>
+      <div class="limits-content">
+        <p><strong>Included:</strong> the active conversation branch, visible user and assistant messages, available tool messages, timestamps, IDs and exposed attachment references.</p>
+        <p><strong>Branches:</strong> the active <code>current_node</code> path is used for the main transcript. Alternative branch nodes are counted but not merged into the conversation.</p>
+        <p><strong>Not embedded:</strong> original image, audio, video or file binaries; hidden system/developer instructions; private assistant reasoning; and deleted conversations absent from the export.</p>
+        <p><strong>Local storage:</strong> imported conversations remain in this browser profile until you delete the archive or remove the extension. Local storage is not encrypted by this project.</p>
       </div>
     </details>
 
-    <footer class="footer"><span>Built for continuity.</span><span>TOMMYY TOOLS · 1.7.0</span></footer>
+    <footer class="footer"><span>Built for continuity.</span><a href="https://github.com/tommyyfit/conversation-exporter" target="_blank" rel="noreferrer">Open-source · MIT ↗</a></footer>
   </main>
   <script src="db.js"></script>
   <script src="sidepanel.js"></script>

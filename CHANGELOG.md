@@ -1,37 +1,25 @@
 # Changelog
 
-## 1.7.0 — Repository documentation update (2026-12-27)
+## 2.0.0 — Official export import (2026-12-27)
 
-- Added MIT license, public README, installation, architecture, export-format, privacy, security and contribution documentation.
-- Added repository and license metadata; linked the repository in the extension manifest.
-- Refreshed source integrity hashes. No capture, authentication, packaging, UI or permission changes.
-- Clarified unsupported live access, applicable service terms and outstanding browser verification.
+- Replaced live ChatGPT page capture and private authenticated endpoints with user-selected official ChatGPT export ZIP import.
+- Removed all ChatGPT host permissions, scripting access, session-token handling, private API routes, content-script capture and background capture service worker.
+- Added safe ZIP central-directory parsing, ZIP64 metadata support, encrypted/unsupported entry rejection, path validation, entry/total size limits and CRC-32 verification.
+- Added support for `conversations.json` and numbered conversation JSON files.
+- Added active `current_node` branch reconstruction, malformed-branch warnings and alternative-branch node counts.
+- Added local import library, IndexedDB persistence and restart-by-reselecting-the-same-ZIP behavior.
+- Redesigned the Side Panel around archive import, search, conversation selection and downloads.
+- Added updated continuity pack schema, Markdown/JSON output, deterministic handoff, transcript parts, attachment index and SHA-256 manifest.
+- Added CI, release automation, issue templates, screenshots and expanded documentation.
 
 ## 1.7.0 — Persistent Continuity Studio
 
-- Replaced the toolbar popup with a responsive Chrome Side Panel and a custom cyan–violet extension icon.
-- Moved capture execution into a source-tab agent so switching tabs or closing the panel does not terminate the capture process.
-- Added page-by-page IndexedDB persistence, pause/resume, and safe rebinding after reopening the same conversation.
-- Added source-tab and conversation-ID validation to prevent requests from continuing after navigating to a different conversation.
-- Moved large archive generation into a Web Worker to keep the interface responsive.
-- Added progress metrics, first/latest-message previews, accessible states, light/dark theme support and reduced-motion support.
-- Added local saved-capture deletion.
-- Kept complete-history verification, local-only processing and the existing continuity pack formats.
+- Previous experimental live-capture architecture. This version has been superseded by the official-export import workflow in 2.0.0.
 
-## 1.6.0 — Complete Continuity Pack
+## 1.7.0 — Retired experimental live-capture architecture
 
-- Added a one-click ZIP continuity pack.
-- Added complete Markdown and structured JSON archives.
-- Added deterministic AI handoff starter with explicit non-AI-summary disclosure.
-- Added attachment index from metadata exposed by the conversation API.
-- Added message-boundary transcript chunking with part ranges.
-- Added SHA-256 manifest for all archive files except the manifest itself.
-- Added ZIP CRC-32 integrity and DEFLATE/STORE support.
-- Preserved the verified-completeness requirement and the existing read-only ChatGPT API capture path.
-- Preserved the individual Markdown and JSON download options.
+- Previously used a ChatGPT-tab capture agent and private authenticated endpoints. This implementation was removed in 2.0.0 and is not included in the current source tree.
 
-## 1.5.0 — Full History API Capture
+## 1.6.0 — Historical continuity-pack work
 
-- Replaced rendered-DOM-only capture with authenticated, paginated conversation API capture.
-- Added server-confirmed oldest-page verification and legacy active-branch root verification.
-- Kept session tokens inside the injected page function.
+- Introduced Markdown, JSON, deterministic handoff, transcript chunking, attachment index and SHA-256 manifest concepts that were redesigned for official export import in 2.0.0.

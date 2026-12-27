@@ -1,23 +1,14 @@
 {
   "manifest_version": 3,
-  "name": "TOMMYY Conversation Exporter",
-  "version": "1.7.0",
+  "name": "Conversation Exporter",
+  "version": "2.0.0",
   "minimum_chrome_version": "116",
-  "description": "A persistent, local-only ChatGPT conversation exporter with resumable history capture and complete continuity packs.",
+  "description": "Import your official ChatGPT data export and build portable Markdown, JSON and AI continuity archives. Processed locally.",
   "permissions": [
-    "activeTab",
-    "scripting",
     "sidePanel"
   ],
-  "host_permissions": [
-    "https://chatgpt.com/*",
-    "https://chat.openai.com/*"
-  ],
-  "background": {
-    "service_worker": "background.js"
-  },
   "action": {
-    "default_title": "Open TOMMYY Conversation Exporter",
+    "default_title": "Open Conversation Exporter",
     "default_icon": {
       "16": "icons/icon-16.png",
       "32": "icons/icon-32.png",

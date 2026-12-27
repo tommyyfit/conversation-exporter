@@ -1,41 +1,43 @@
-# Architecture and browser manifest
+# Architecture
 
-Version 1.7.0 uses Chrome Manifest V3 and contains no runtime dependencies.
+Conversation Exporter 2.0.0 is a Manifest V3 Chromium extension that imports a ZIP explicitly selected by the user. It does not integrate with the ChatGPT website or call any ChatGPT endpoint.
 
-## Main components
+## Data flow
+
+1. The Side Panel receives a user-selected ZIP `File`.
+2. `import-worker.js` reads the file buffer and delegates ZIP validation to `zip-reader.js`.
+3. `zip-reader.js` scans the central directory, validates safe paths, rejects encrypted/unsupported entries, enforces size ceilings, decompresses selected JSON entries and verifies CRC-32.
+4. `importer.js` locates `conversations.json` and numbered variants, parses conversation records, and reconstructs each active `current_node` → `parent` chain using `core.js`.
+5. `db.js` stores the imported normalized conversation and a small searchable index in IndexedDB. The original ZIP is not retained as a whole.
+6. `pack-worker.js` reads one selected conversation and builds Markdown, JSON or a ZIP continuity pack using `continuity.js` and `zip.js`.
+
+## Source files
 
 | File | Responsibility |
 | --- | --- |
-| `manifest.json` | Browser registration, minimum Chrome version, permissions, icon and Side Panel entry points |
-| `sidepanel.html/css/js` | User interface and capture controls |
-| `background.js` | Extension service worker, request routing, source-tab checks and persistence coordination |
-| `capture-agent.js` | Capture orchestration in the source tab |
-| `capture-engine.js` | Pagination, saved progress and completeness checks |
-| `page-request.js` | Experimental same-origin authenticated requests |
-| `db.js` | IndexedDB jobs and saved pages |
-| `core.js` | Conversation normalization and ordering |
-| `continuity.js` | Export content generation |
-| `pack-worker.js` | Worker-based archive packaging |
+| `manifest.json` | Manifest V3 registration and the Side Panel permission |
+| `sidepanel.html/css/js` | Import UI, archive library, conversation search and download controls |
+| `import-worker.js` | Off-main-thread import orchestration |
+| `zip-reader.js` | ZIP central-directory parsing, safe extraction, decompression and CRC verification |
+| `importer.js` | Official export JSON discovery, conversation normalization and active-branch reconstruction |
+| `core.js` | Message normalization, hidden-content filtering and conversation mapping traversal |
+| `db.js` | IndexedDB import and conversation persistence |
+| `pack-worker.js` | Off-main-thread Markdown/JSON/ZIP generation |
+| `continuity.js` | Transcript, handoff, attachment index, chunking and SHA-256 manifest |
 | `zip.js` | ZIP creation |
 
-The side panel initiates a capture, the source-tab agent coordinates it, and the extension service worker saves completed pages. A separate worker builds export artifacts from saved data. Browser suspension or termination can interrupt work; persistence is a recovery mechanism, not guaranteed continuous background execution.
+## Permissions
 
-## Requested permissions
+The manifest requests only `sidePanel`. It declares no `host_permissions`, `activeTab`, `scripting`, `tabs`, content scripts or background service worker. It has no remote code or runtime dependencies.
 
-| Manifest entry | Purpose |
-| --- | --- |
-| `activeTab` | User-initiated access to the selected tab |
-| `scripting` | Inject the capture/request functions |
-| `sidePanel` | Display the extension interface |
-| `https://chatgpt.com/*` | Host access for ChatGPT |
-| `https://chat.openai.com/*` | Host access for the legacy ChatGPT domain |
+## Storage
 
-Host permissions are powerful and cover those origins, not only a single conversation. The code attempts to restrict capture to the selected conversation. No new permissions were introduced by the documentation update.
+IndexedDB stores import metadata, a compact conversation index and normalized message records. Version 3 of the database preserves the old v1.7 `jobs` and `pages` stores during upgrade so previously saved local capture data is not deleted automatically. The new interface does not use or expose those legacy records. The user can delete each imported archive from the Side Panel.
 
-The current request mechanism uses undocumented private endpoints and the existing signed-in session. It is not an official API integration and may conflict with service terms. Do not bypass restrictions. Supported-data ingestion is a preferred future direction.
+## Completeness model
 
-## Completeness and safety boundaries
+For mapping-based records, the main transcript follows `current_node` through `parent` links until the root. Cycles, missing parents and invalid mappings cause that conversation to be skipped with a warning. Alternative branch nodes are counted but are not merged into the main transcript. This describes the active branch contained in the supplied export; it is not a claim that every possible branch, deleted chat or binary attachment is present.
 
-The engine checks available pagination termination or a legacy root chain and rejects incomplete results. That is not independent proof of all server-side records, branches or binary attachments. The archive is a snapshot of available content. Authentication credentials are intended to remain in memory; raw transcript data itself can include secrets. Local persistence is not an encryption guarantee.
+## Resource limits
 
-See [PRIVACY.md](../PRIVACY.md), [SECURITY.md](../SECURITY.md) and [TEST-REPORT.md](../TEST-REPORT.md).
+The importer accepts ZIP files up to 512 MiB, at most 100,000 entries, at most 512 MiB per entry and at most 1 GiB total uncompressed data. These are safety ceilings, not performance guarantees. JSON parsing of a large conversation file can require several times its uncompressed size in memory.

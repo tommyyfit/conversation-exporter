@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Official ChatGPT export instructions
+    url: https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data
+    about: Learn how to request and download your account data.

@@ -1,14 +1,13 @@
 # Contributing
 
-Thank you for helping improve Conversation Exporter.
+Thanks for considering a contribution.
 
-1. Open an issue describing the problem or proposed improvement, using synthetic data.
-2. Fork the repository, create a focused branch and keep changes small.
-3. Run `npm test` with Node.js 22+ and report the actual results.
-4. Open a pull request explaining the change, limitations and any privacy or permission impact.
+1. Open an issue describing the bug or improvement. Use synthetic data only.
+2. Fork the repository and create a focused branch.
+3. Keep the change small and explain any privacy, storage, archive-format or permission impact.
+4. Run `npm test` with Node.js 22+.
+5. Open a pull request using the template.
 
-No build or runtime dependency installation is required for the existing fixture tests. Do not add credentials, private transcripts or personal files. Do not expand private-endpoint access, bypass restrictions or weaken completeness checks. Prefer supported data-access methods and offline processing.
+Do not add session-token access, private ChatGPT endpoints, host permissions, telemetry, external AI APIs or remote code. Do not commit real ChatGPT exports or personal information. If a change requires a new browser permission, explain why it is necessary and how it is minimized.
 
-If modifying the extension manifest, explain why each changed permission is needed. If changing the export format, document compatibility and update relevant fixtures. Changes to source files must refresh the source checksum list.
-
-Contributions are intended to be licensed under the project's [MIT license](LICENSE); submit only work you are authorized to license. For vulnerabilities, see [SECURITY.md](SECURITY.md).
+Contributions are intended to be licensed under the repository's [MIT License](LICENSE). Submit only code and assets that you have the right to license.

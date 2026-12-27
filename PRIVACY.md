@@ -1,27 +1,29 @@
 # Privacy notice
 
-Version 1.7.0 — 27 December 2026
+Version 2.0.0
 
-Conversation Exporter is an independent, local-first extension maintained under the GitHub account [tommyyfit](https://github.com/tommyyfit).
+Conversation Exporter is a local-first browser extension. It reads only the ZIP file that the user explicitly selects through the extension's file picker or drop zone.
 
 ## Data processed
 
-The extension reads the selected conversation identifier and available message content, timestamps, roles, tool output and attachment metadata. The existing experimental capture path uses the signed-in ChatGPT session for same-origin requests. Session credentials are handled in memory by the injected request function; the implementation is designed not to persist or export them as authentication fields. However, source conversations and tool output may themselves contain credentials or other sensitive material.
+The extension parses the selected archive's conversation JSON files. It processes conversation titles, IDs, timestamps, message roles, text, visible tool content and attachment metadata needed to build local archives. It does not read the ChatGPT page, cookies, browser session tokens or other tabs.
 
-## Storage and transmission
+## Network activity
 
-Captured pages and job metadata are stored in extension IndexedDB in the browser profile. Archive packaging runs locally. No project-operated server, analytics, advertising or third-party AI service is included in the extension. Live requests go to ChatGPT, whose own privacy policy and terms apply. This is not a claim that no network traffic occurs or that browser/device storage is encrypted.
+The extension manifest requests only the Chrome `sidePanel` permission. It declares no ChatGPT host permissions, content scripts or background service worker. It contains no analytics, advertising, project-operated API or third-party AI service. The official export help link opens only when the user clicks it.
 
-The source code uses no separate project account or paid API key. GitHub hosting and any files you choose to share are separate from the extension's local processing.
+## Local storage and retention
 
-## Retention and deletion
+Imported conversations are stored in IndexedDB under the browser extension's local origin. They remain in that browser profile until the user deletes the imported archive or removes the extension. The original ZIP is not modified or retained as a whole after import. Generated Markdown, JSON and ZIP files are saved through the browser's download mechanism.
 
-Saved captures remain in local extension storage until deleted, the extension is removed, or the browser clears its storage. Use **Delete saved local copy** to remove a saved capture. This does not delete the original conversation or files previously downloaded. Manage those files separately, including backups and cloud-synced folders.
+Local browser storage is not encrypted by this project. Browser profiles, device backups, synced folders and downloaded files may be accessible to other software or people with access to the device. Review files before sharing and do not commit real exports to GitHub.
 
-## Your responsibility
+## Deletion
 
-Only process conversations you are authorized to access using an authorized method. Review exports before uploading, sharing or submitting bug reports. The handoff file and archive may include personal information or confidential project data. Never post credentials or real transcripts in public issues.
+Use the delete control beside the selected imported archive to remove that archive's conversation records from extension storage. This does not delete the original ZIP, downloaded continuity packs, backups or the original ChatGPT conversations. Removing the extension also removes its extension storage under normal browser behavior.
 
-The current live capture method relies on private web endpoints and may conflict with service terms. See the [README](README.md) for the restriction and official export alternative.
+## Scope
 
-For questions, use the repository's contact routes. For security or privacy vulnerabilities, follow [SECURITY.md](SECURITY.md).
+Only the active `current_node` branch is used in the main transcript; alternative branch nodes are counted but not merged. Original attachment binaries, hidden system/developer instructions and private assistant reasoning are not embedded. Deleted conversations absent from the source export cannot be recovered.
+
+For questions or privacy/security concerns, see [SUPPORT.md](SUPPORT.md) and [SECURITY.md](SECURITY.md).

@@ -1,11 +1,8 @@
 {
-  "name": "tommyy-conversation-exporter",
-  "version": "1.7.0",
+  "name": "conversation-exporter-extension",
+  "version": "2.0.0",
   "private": true,
-  "description": "Persistent local-only ChatGPT conversation exporter and continuity pack builder",
-  "scripts": {
-    "test": "node tests/core.test.js && node tests/page-request.test.js && node tests/capture-engine.test.js && node tests/db.test.js && node tests/continuity.test.js && node tests/zip.test.js && node tests/pack-integration.test.js && node tests/pack-worker.test.js && node tests/ui-static.test.js"
-  },
+  "description": "Local-first browser extension for importing official ChatGPT data exports and building portable conversation archives.",
   "license": "MIT",
   "homepage": "https://github.com/tommyyfit/conversation-exporter",
   "repository": {
@@ -14,5 +11,13 @@
   },
   "bugs": {
     "url": "https://github.com/tommyyfit/conversation-exporter/issues"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "check": "node --check core.js && node --check continuity.js && node --check db.js && node --check importer.js && node --check import-worker.js && node --check pack-worker.js && node --check sidepanel.js && node --check zip-reader.js && node --check zip.js",
+    "test:unit": "node tests/core.test.js && node tests/zip.test.js && node tests/zip-reader.test.js && node tests/importer.test.js && node tests/continuity.test.js && node tests/ui-static.test.js && node tests/security.test.js && node tests/integration.test.js",
+    "test": "npm run check && npm run test:unit"
   }
 }

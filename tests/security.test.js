@@ -1,0 +1,13 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.resolve(__dirname, '..');
+const files = ['manifest.json','background.js','capture-agent.js','capture-engine.js','page-request.js','sidepanel.js','importer.js','import-worker.js','pack-worker.js','zip-reader.js'];
+for (const name of files) assert.equal(fs.existsSync(path.join(root, name)), !['background.js','capture-agent.js','capture-engine.js','page-request.js'].includes(name), `${name} should not be present in v2.0.0`);
+const source = ['manifest.json','sidepanel.html','sidepanel.js','import-worker.js','importer.js','zip-reader.js','pack-worker.js','db.js','core.js','continuity.js'].map(name => fs.readFileSync(path.join(root, name), 'utf8')).join('\n');
+for (const forbidden of ['/backend-api/','/api/auth/session','accessToken','document.cookie','chrome.scripting','host_permissions','chrome.tabs.sendMessage']) assert.equal(source.includes(forbidden), false, `Forbidden live-capture pattern found: ${forbidden}`);
+const manifest = JSON.parse(fs.readFileSync(path.join(root,'manifest.json'),'utf8'));
+assert.deepEqual(manifest.permissions, ['sidePanel']);
+assert.equal(manifest.host_permissions, undefined);
+assert.equal(manifest.background, undefined);
+console.log('PASS: no private ChatGPT endpoints, session-token access, cookie reads, page scraping, host permissions or scripting capture.');

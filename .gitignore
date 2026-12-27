@@ -1,5 +1,10 @@
 node_modules/
 coverage/
+dist/
 *.log
 .DS_Store
 Thumbs.db
+.env
+.env.*
+*.zip
+*.jsonl

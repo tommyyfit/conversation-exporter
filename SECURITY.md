@@ -1,21 +1,27 @@
 # Security policy
 
-## Status
+## Supported version
 
-Version 1.7.0 is experimental, not a certified or independently audited security product. It has recorded local fixture tests; live browser behavior remains unverified.
+The supported development line is the latest tagged release. Version 2.0.0 is a local ZIP-import tool; it does not connect to ChatGPT or access browser session data.
 
-## Reporting vulnerabilities
+## Reporting a vulnerability
 
-Use GitHub's private vulnerability reporting option under the repository's Security tab if it is enabled. If it is unavailable, open a public issue containing only a request for a private contact route; do not disclose the vulnerability, exploit details or sensitive data publicly. Do not include real conversation exports, cookies, session tokens or personal identifiers.
+Use GitHub's private vulnerability reporting option from the repository's Security tab if enabled. If it is not available, open a public issue asking for a private contact route without including vulnerability details. Never publish real conversation exports, cookies, tokens, private messages or personal identifiers in an issue.
 
-Provide the version, browser version, a minimal reproduction with synthetic data, the expected and actual behavior, and relevant sanitized error messages.
+Include the extension version, browser version, a minimal synthetic reproduction, expected and actual behavior, and sanitized error messages.
 
-## Scope
+## Security design
 
-Reports concerning unauthorized data access, credential exposure, unintended network transfers, local storage leakage, archive integrity or incorrect completeness claims are especially useful.
+- Only the `sidePanel` permission is requested.
+- No host permissions, content scripts, background service worker, remote code or runtime dependencies are used.
+- ZIP paths are validated; encrypted entries and unsupported compression methods are rejected.
+- Entry size and total uncompressed size are capped to reduce ZIP-bomb risk.
+- CRC-32 is verified before JSON parsing.
+- Parsed archive content is rendered with `textContent`, not inserted as executable HTML.
+- No imported data is sent to a project server.
 
-Do not test against accounts or data you do not own or have permission to use. Do not bypass service restrictions or rate limits. The extension is not authorized by OpenAI; live use may conflict with the applicable terms.
+## Limitations
 
-## Safe development
+The project has local synthetic-fixture tests, not an independent security audit. Imported content is untrusted data and may contain malicious text or misleading instructions. Do not execute code from an archive. IndexedDB and downloaded files are not encrypted by this project. Large archives can consume significant memory; the importer enforces a 1 GiB compressed and uncompressed-data safety ceiling.
 
-Keep real transcripts and secrets out of Git. Use synthetic fixtures. Avoid new host permissions, external destinations or credential persistence. Treat captured content as untrusted data; do not execute archive content. Review changes to permissions and data handling before distributing a new version.
+Report vulnerabilities responsibly and test only with data you own or are authorized to use.
