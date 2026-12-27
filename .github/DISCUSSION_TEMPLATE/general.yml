@@ -1,0 +1,13 @@
+title: "General discussion"
+category: General
+body:
+  - type: markdown
+    attributes:
+      value: "Welcome! Please do not share real ChatGPT exports, private conversations, credentials or personal data."
+  - type: textarea
+    id: topic
+    attributes:
+      label: What would you like to discuss?
+      description: Share a use case, question or feedback using synthetic examples.
+    validations:
+      required: true

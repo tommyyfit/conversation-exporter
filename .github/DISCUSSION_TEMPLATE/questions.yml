@@ -1,0 +1,25 @@
+title: "Question or support request"
+category: Q&A
+body:
+  - type: markdown
+    attributes:
+      value: "Use synthetic data only. Never attach a real ChatGPT export, transcript, cookie, token or account identifier."
+  - type: input
+    id: version
+    attributes:
+      label: Extension version
+      placeholder: 2.0.0
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: What do you need help with?
+    validations:
+      required: true

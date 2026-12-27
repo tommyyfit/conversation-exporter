@@ -92,6 +92,10 @@ For a new chat, attach `AI-HANDOFF.md` and the relevant transcript parts. For a 
 
 Read [PRIVACY.md](PRIVACY.md) and [SECURITY.md](SECURITY.md).
 
+## Community
+
+Use [GitHub Issues](https://github.com/tommyyfit/conversation-exporter/issues) for bugs and feature requests. [Discussion guidelines](DISCUSSION_GUIDELINES.md) and templates are included; the repository owner must enable GitHub Discussions and create the matching categories before Discussions can be used.
+
 ## Development and tests
 
 Requirements: Node.js 22+. There are no runtime npm dependencies and no build step.
@@ -110,6 +114,7 @@ GitHub Actions runs the same fixture suite on pushes and pull requests. The test
 - [Roadmap](ROADMAP.md)
 - [Contributing](CONTRIBUTING.md)
 - [Support](SUPPORT.md)
+- [Community discussion guidelines](DISCUSSION_GUIDELINES.md)
 - [Changelog](CHANGELOG.md)
 - [Verification report](TEST-REPORT.md)
 

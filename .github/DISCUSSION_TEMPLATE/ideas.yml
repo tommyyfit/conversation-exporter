@@ -1,0 +1,20 @@
+title: "Feature idea"
+category: Ideas
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem should this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Describe your idea
+    validations:
+      required: true
+  - type: textarea
+    id: privacy
+    attributes:
+      label: Privacy and security considerations
+      description: Avoid ideas that require session-token access, private endpoints or uploading conversations to a server.
