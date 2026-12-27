@@ -1,5 +1,4 @@
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
 const zip = require('../zip.js');
 
 (async () => {
@@ -17,7 +16,6 @@ const zip = require('../zip.js');
   assert.equal(buffer.readUInt32LE(0), 0x04034b50);
   assert.ok(buffer.includes(Buffer.from('README.txt')));
   assert.ok(buffer.includes(Buffer.from('large.txt')));
-  fs.writeFileSync('/tmp/tommyy-v160-zip-test.zip', buffer);
 
   const NativeCompressionStream = globalThis.CompressionStream;
   if (NativeCompressionStream) {
@@ -30,7 +28,6 @@ const zip = require('../zip.js');
     try {
       const fallback = await zip.createZip([{ name: 'fallback.txt', content: 'fallback compression test\n'.repeat(5000) }]);
       assert.equal(fallback.compression, 'DEFLATE', 'zlib-wrapped DEFLATE fallback should produce a raw ZIP DEFLATE stream');
-      fs.writeFileSync('/tmp/tommyy-v160-zip-fallback-test.zip', Buffer.from(await fallback.blob.arrayBuffer()));
     } finally {
       globalThis.CompressionStream = NativeCompressionStream;
     }

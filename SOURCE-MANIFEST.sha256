@@ -45,6 +45,6 @@ bd9f4141803091beee6d85ef380c96d031d69f428a094ff8a2c3e9321ac04fa9  ./tests/contin
 a8048e44e919bcfd7d05ed692469e96959427c376c8b9f3c9271446bccafa8e1  ./tests/security.test.js
 9d1af0cc35be1ced3dbdbed4b956ed863f700f647b4f7f145764e0b92bb8d456  ./tests/ui-static.test.js
 184c3770a5f1bdff5e50b2038ec0cdf5b75531ff8bb39a20b8aaf3deaa5444bd  ./tests/zip-reader.test.js
-43d146cb80629b973997916f69461a5ef2aa8fd6407adacfc972ccea34f6800a  ./tests/zip.test.js
+aada3aa86c30b3e47e0c2681379f17a01ceb48c4ccc01d422560d7e579259be0  ./tests/zip.test.js
 5967c4f95ea7447d9135cc15027e06374e8d7be475703d6557da918ff7424e87  ./zip-reader.js
 e4389757af12f4075b4dfa6954de58ae8077b04bdf53d2ac9ceb35a72bb99b1c  ./zip.js
