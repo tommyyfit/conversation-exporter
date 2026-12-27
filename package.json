@@ -5,5 +5,14 @@
   "description": "Persistent local-only ChatGPT conversation exporter and continuity pack builder",
   "scripts": {
     "test": "node tests/core.test.js && node tests/page-request.test.js && node tests/capture-engine.test.js && node tests/db.test.js && node tests/continuity.test.js && node tests/zip.test.js && node tests/pack-integration.test.js && node tests/pack-worker.test.js && node tests/ui-static.test.js"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/tommyyfit/conversation-exporter",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tommyyfit/conversation-exporter.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tommyyfit/conversation-exporter/issues"
   }
 }

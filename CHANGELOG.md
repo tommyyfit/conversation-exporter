@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.7.0 — Repository documentation update (2026-12-27)
+
+- Added MIT license, public README, installation, architecture, export-format, privacy, security and contribution documentation.
+- Added repository and license metadata; linked the repository in the extension manifest.
+- Refreshed source integrity hashes. No capture, authentication, packaging, UI or permission changes.
+- Clarified unsupported live access, applicable service terms and outstanding browser verification.
+
 ## 1.7.0 — Persistent Continuity Studio
 
 - Replaced the toolbar popup with a responsive Chrome Side Panel and a custom cyan–violet extension icon.

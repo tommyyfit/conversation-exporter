@@ -1,113 +1,76 @@
-# TOMMYY Conversation Exporter
+# Conversation Exporter
 
-**Version 1.7.0** · Chrome and Edge · Manifest V3
+<img src="icons/icon-128.png" alt="Conversation Exporter icon" width="88" align="right">
 
-A local-only browser extension for exporting the complete currently open ChatGPT conversation and creating a reusable AI continuity pack.
+**Keep your conversations. Keep your momentum.**
 
-The exporter is designed to avoid silently presenting a partial transcript as complete. It follows the available conversation history until the backend confirms the end of pagination, or verifies the legacy message-parent chain reaches its root. If completeness cannot be proven, downloads remain disabled and saved progress is kept for retry or resume.
+A local-first browser extension by TOMMYY for archiving conversation history and preparing context for a new ChatGPT chat.
 
-## What's included in v1.7.0
+![Version](https://img.shields.io/badge/version-1.7.0-blue)
+![License](https://img.shields.io/badge/license-MIT-green)
+![Platform](https://img.shields.io/badge/platform-Chromium-lightgrey)
 
-- A persistent browser Side Panel instead of a short-lived toolbar popup.
-- Custom cyan–violet extension icon in 16, 32, 48 and 128 px sizes (plus a 256 px source asset).
-- A capture agent running in the original ChatGPT tab, independent of the Side Panel document.
-- Immediate IndexedDB persistence of each fetched history page and its cursor metadata.
-- Pause and resume from the last saved cursor after a tab reload, tab close or browser restart.
-- Safe rebinding only when a newly opened tab matches the saved conversation ID.
-- A dedicated Web Worker for Markdown, JSON and ZIP packaging.
-- Capture progress, saved-page metrics, first/latest-message previews, retry/error feedback and local-data deletion.
-- Light/dark system theme support, reduced-motion support, keyboard focus states and responsive Side Panel layout.
-- No third-party dependencies, analytics, external servers or additional account access.
+> **Experimental / not an official OpenAI product.** Version 1.7.0 relies on private ChatGPT web endpoints and the signed-in browser session. Automated extraction may conflict with the applicable [OpenAI Terms of Use](https://openai.com/policies/eu-terms-of-use/) ([other regions](https://openai.com/policies/terms-of-use/)). The MIT license does not authorize access to third-party services. Do not use the live-capture functionality unless your access and method are permitted. For supported account-data export, use [ChatGPT's official data export](https://help.openai.com/en/articles/7260999-how-do-i-export-my-chatgpt-history-and-data). This version does not import that official archive.
 
-## Install
+## What it does
 
-1. Download this repository using **Code → Download ZIP**, or clone it with Git.
-2. Extract the ZIP to a permanent local folder.
-3. Open `chrome://extensions` in Chrome or `edge://extensions` in Edge (Chrome 116+ / Edge 116+).
-4. Enable **Developer mode**.
-5. Click **Load unpacked** and select the extracted repository folder — the folder containing `manifest.json`.
-6. Open the ChatGPT conversation you want to export.
-7. Click the TOMMYY extension icon to open the Side Panel.
-8. Click **Start full capture** and let it fetch the history.
-9. You can switch to another browser tab or close the Side Panel while capture runs. Keep the original ChatGPT conversation tab open and do not navigate that source tab to another conversation.
-10. When the capture is marked **COMPLETE**, choose **Build & download ZIP**, Markdown or JSON.
+- Archives the available history of a selected conversation in Markdown and JSON.
+- Uses a persistent Side Panel and saves captured pages locally in IndexedDB for resumable capture.
+- Generates a ZIP continuity pack with a heuristic AI handoff, split transcript, attachment index and SHA-256 integrity manifest.
+- Keeps transcript processing local, without a project-operated server, telemetry or paid AI API.
+- Blocks complete-export downloads when its completeness checks fail.
 
-If you have an older unpacked TOMMYY Conversation Exporter installed, disable or remove that older copy first to avoid duplicate extension icons.
+The completeness checks concern available history returned by the source, not a guarantee of every historical branch, attachment or backend record.
 
-## Capture continues when you switch tabs
+## Getting started
 
-The toolbar popup no longer owns the capture process. The Side Panel starts a capture agent inside the selected ChatGPT tab. The agent requests one history page at a time through the extension service worker, and the worker commits each page and its cursor metadata to extension IndexedDB before the next page is fetched.
+Chrome 116+ is the declared minimum; compatible Chromium-based Edge versions with Side Panel support may also work. Live browser compatibility is not yet verified.
 
-Switching tabs or closing the Side Panel does not destroy the capture agent. If the ChatGPT source tab is reloaded, closed, discarded or the browser is restarted, previously committed pages remain in IndexedDB. Reopen the same conversation and use **Resume saved capture**; the exporter rebinds the job only to a tab whose URL identifies that same conversation.
+For developers reviewing or testing the extension with synthetic data:
 
-The source ChatGPT tab must remain open and on the same conversation while a page request is in flight. If it navigates away, the extension rejects further requests for the old conversation and preserves saved pages for resumption.
+1. Download the [repository ZIP](https://github.com/tommyyfit/conversation-exporter/archive/refs/heads/main.zip) or clone the repository.
+2. Extract it to a permanent folder.
+3. Open `chrome://extensions` (or `edge://extensions`), enable Developer mode and choose **Load unpacked**.
+4. Select the folder containing `manifest.json`. Review the requested permissions before enabling it.
 
-ZIP/Markdown/JSON packaging runs in a dedicated Web Worker. Switching browser tabs does not stop packaging while the Side Panel remains open. If the Side Panel itself is closed during packaging, that packaging worker is terminated; the verified capture remains saved, so reopen the panel and build the download again.
+See the [installation and recovery guide](docs/INSTALLATION.md) for details and the live-access restriction above. This is not a Chrome Web Store release.
 
-### Quick tab-switch check
+## Export formats
 
-1. Start a long conversation capture and wait until at least one page is saved.
-2. Switch to another browser tab.
-3. Reopen the Side Panel and confirm the saved-page count has continued to increase.
-4. Close and reopen the Side Panel; confirm that capture is still running or that saved progress is available to resume.
-5. After capture reaches **COMPLETE**, build the ZIP pack and inspect `MANIFEST.json`.
+| File | Purpose |
+| --- | --- |
+| `FULL-ARCHIVE.md` | Readable conversation transcript |
+| `FULL-ARCHIVE.json` | Structured archive |
+| `AI-HANDOFF.md` | Heuristic context starter, not an AI-generated summary |
+| `TRANSCRIPT-PART-001.md` and subsequent parts | Chronological chunks |
+| `ATTACHMENTS-INDEX.md` | Available attachment references |
+| `MANIFEST.json` | Counts, ranges, byte sizes and SHA-256 hashes |
 
-## Completeness and export contents
+For a new chat, start with the handoff and relevant transcript parts. Treat archived content as historical evidence, not fresh instructions. Verify decisions against the original text. Original attachment binaries, hidden reasoning, internal system/developer messages and abandoned legacy branches are not included. Tool output may be incomplete at the source. See [export format and integrity](docs/EXPORT-FORMAT.md).
 
-The extension reads the current conversation ID from the ChatGPT URL and uses the signed-in page's same-origin session to request history. The session token remains inside the injected MAIN-world request function and is never returned to the extension, stored, displayed, logged or exported.
+## Privacy and security
 
-The preferred route follows the paginated conversation endpoint until ChatGPT explicitly reports `page_info.has_previous_page === false`. If pagination is unavailable, the exporter tries the legacy conversation mapping and follows `current_node → parent` to a root node. If neither route can prove completeness, downloads remain disabled and saved partial pages are retained for retry/resume.
+Captured content is stored in the browser's extension IndexedDB; exported files are ordinary local files. They may contain sensitive text, including secrets originally present in messages or tool outputs. Do not commit or share real exports without reviewing them. The extension requests host access to ChatGPT and uses the existing signed-in session in memory. It is not a credential-free integration, and local data is not claimed to be encrypted.
 
-The continuity ZIP contains:
+See [Privacy](PRIVACY.md), [Security](SECURITY.md) and [Architecture and permissions](docs/ARCHITECTURE.md).
 
-- `FULL-ARCHIVE.md` — complete readable transcript.
-- `FULL-ARCHIVE.json` — structured message archive with IDs, timestamps, roles, channels and exposed attachment metadata.
-- `AI-HANDOFF.md` — a compact, explicitly heuristic handoff starter. The extension does not call an AI model and does not present this as an AI-written semantic summary.
-- `ATTACHMENTS-INDEX.md` — attachment references and metadata exposed by ChatGPT.
-- `TRANSCRIPT-PART-001.md` and following — chronological chunks split only at message boundaries (target 3 MiB per part).
-- `MANIFEST.json` — message/file counts, part ranges, byte sizes and SHA-256 hashes for every other pack file. The manifest intentionally does not hash itself.
+## Development
 
-Individual Markdown and JSON downloads are also available.
-
-## Content scope and limitations
-
-Included:
-- User-visible user and assistant messages.
-- Available user-visible tool outputs.
-- Message order, exposed IDs, timestamps and non-hidden channels where available.
-- Attachment names and metadata where exposed by ChatGPT's conversation API.
-
-Not included:
-- Original binary image, audio, video or file contents. The pack includes placeholders and an attachment index only where metadata is exposed.
-- Private system/developer instructions or hidden assistant reasoning.
-- Assistant messages routed internally to tools rather than visible conversation turns.
-- Abandoned alternate branches. The legacy route follows the selected `current_node` branch.
-- Other browser tabs, connector permissions, account-wide history or external project data.
-
-ChatGPT's backend endpoints are private web-app implementation details and may change. The exporter stops rather than presenting an unverified partial capture as complete.
-
-## Privacy and permissions
-
-- No third-party server, telemetry or analytics.
-- Requested permissions: `activeTab`, `scripting` and `sidePanel`; host access is limited to ChatGPT domains.
-- Session tokens remain in the page request function's memory and are never persisted.
-- Conversation pages and job metadata are stored locally in the extension's IndexedDB database.
-- Saved local captures remain until you delete them in the Side Panel or uninstall the extension.
-- Deleting a saved capture only removes the extension's local copy. It does not change the original ChatGPT conversation.
-- No message is created, edited, sent or deleted in ChatGPT.
-
-## Development and tests
-
-No third-party packages are required. With Node.js installed, run:
+No runtime dependencies or build step are required. Use Node.js 22+ for the local fixture suite:
 
 ```bash
+git clone https://github.com/tommyyfit/conversation-exporter.git
+cd conversation-exporter
 npm test
 ```
 
-The test command runs nine focused suites covering core reconstruction, page requests, capture/resume, IndexedDB persistence, continuity-pack generation, ZIP integrity, worker packaging and static UI/manifest checks.
+The existing test suite contains nine focused suites. The [original verification report](TEST-REPORT.md) records local checks and outstanding live-browser testing; it is not evidence that every account or browser works.
 
-See [`TEST-REPORT.md`](TEST-REPORT.md) for the recorded v1.7.0 verification. Local tests do not prove compatibility with every live ChatGPT account or current backend deployment. The first live test should confirm the page count, message count, first and latest message, then inspect the downloaded archive and manifest.
+- [Contributing](CONTRIBUTING.md)
+- [Changelog](CHANGELOG.md)
+- [Source integrity checksums](SOURCE-MANIFEST.sha256)
+- [Browser extension manifest](manifest.json)
 
 ## License
 
-No open-source license is currently included. Public visibility allows people to inspect the repository, but it does not grant permission to reuse, modify or redistribute the code. A license can be added if the project owner chooses one.
+[MIT](LICENSE). Copyright (c) 2026 TOMMYY (tommyyfit). This license applies to the project's software and documentation, not third-party services, trademarks or exported conversations. ChatGPT and OpenAI are referenced solely to describe compatibility. The project is independent and is not affiliated with or endorsed by OpenAI.
